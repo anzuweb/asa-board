@@ -81,8 +81,9 @@
     align-content: stretch;
     grid-auto-rows: 1fr;
   }
-  /* iPadサイズ以上: 4列固定+スクロールなしの画面ぴったりレイアウト */
-  @media (min-width: 700px) {
+  /* iPadサイズ以上: スクロールなしの画面ぴったりレイアウト
+     (高さも条件にして、iPhone横向き=高さ400px弱はスクロール表示のままにする) */
+  @media (min-width: 700px) and (min-height: 600px) {
     body { height: 100%; overflow: hidden; }
     .board {
       grid-template-columns: repeat(var(--cols, 4), 1fr);
@@ -432,7 +433,7 @@
     white-space: nowrap;
   }
   /* iPad以上は左上に固定(レイアウトの高さを食わないように) */
-  @media (min-width: 700px) {
+  @media (min-width: 700px) and (min-height: 600px) {
     .clock-box {
       position: fixed;
       top: 10px;
@@ -614,7 +615,7 @@
 
 <footer>
   <button class="book-btn" id="bookBtn">スタンプちょう</button>
-  <span class="version">v4.3</span>
+  <span class="version">v4.4</span>
   <button class="reset-btn" id="resetBtn">やりなおす</button>
 </footer>
 
