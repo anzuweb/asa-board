@@ -614,7 +614,7 @@
 
 <footer>
   <button class="book-btn" id="bookBtn">スタンプちょう</button>
-  <span class="version">v4.2</span>
+  <span class="version">v4.3</span>
   <button class="reset-btn" id="resetBtn">やりなおす</button>
 </footer>
 
@@ -706,6 +706,8 @@ const BOARDS = {
       { id: 'hanky',     label: 'ハンカチ' },
       { id: 'nafuda',    label: 'なふだ' },
       { id: 'tsume',     label: 'つめ' },
+      { id: 'lip',       label: 'リップ' },
+      { id: 'cream',     label: 'クリーム' },
     ],
   },
   night: {
@@ -716,8 +718,11 @@ const BOARDS = {
     tasks: [
       { id: 'dinner',       label: 'よるごはん' },
       { id: 'bath',         label: 'おふろ' },
+      { id: 'cream',        label: 'クリーム' },
+      { id: 'lip',          label: 'リップ' },
       { id: 'teeth-night',  label: 'はみがき' },
       { id: 'floss',        label: 'いとようじ' },
+      { id: 'xylitol',      label: 'キシリトール' },
       { id: 'toilet-night', label: 'トイレ' },
       { id: 'clothes-night', label: 'あしたのふく' },
     ],
@@ -841,11 +846,11 @@ function applyMode() {
 
 // 1段が最大5枚になるように、段数が最小＆バランスの良い列数を選ぶ
 // (例: 9個→5列[5+4]、8個→4列[4+4]、5個→5列[1段])
-// 横向き: 1段最大5枚(11個以上は6枚にして2段に収める)
+// 横向き: 1段最大5枚(11〜12個は6枚、13個以上は7枚にして2段に収める)
 // 縦向き: 細長いカードにならないよう1段最大4枚
 function colsFor(n) {
   const portrait = innerHeight > innerWidth;
-  const max = portrait ? 4 : (n > 10 ? 6 : 5);
+  const max = portrait ? 4 : (n > 12 ? 7 : n > 10 ? 6 : 5);
   for (let rows = 1; rows <= n; rows++) {
     const c = Math.ceil(n / rows);
     if (c <= max) return c;

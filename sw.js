@@ -1,10 +1,13 @@
 // あさ/よる じゅんびボード - オフライン用 Service Worker
 // 画像はキャッシュ優先で読み込むため、ネットが不安定でもイラストが消えない。
 // 画像を差し替えたら CACHE のバージョン名を上げること(例: v2 → v3)。
-const CACHE = 'asaboard-v8';
+const CACHE = 'asaboard-v9';
 const ASSETS = [
   './',
   './index.html',
+  './images/lip.png',
+  './images/cream.png',
+  './images/xylitol.png',
   './images/tsume.png',
   './images/nafuda.png',
   './images/clothes-night.png',
